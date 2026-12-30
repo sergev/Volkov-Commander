@@ -1,7 +1,7 @@
-# Volkov Commander 4.10: build and tests.
+# Volkov Commander 4.99.10: build and tests.
 #
-#   make                       # build/4.10/VC.COM and VC.OVL, with JWasm
-#   make test-kvikdos-4.10     # test suite in the kvikdos emulator
+#   make                       # build/4.99.10/VC.COM and VC.OVL, with JWasm
+#   make test-kvikdos-4.99.10     # test suite in the kvikdos emulator
 #   make test-lfn              # long file names, under MS-DOS 7.1 in neo-dos
 #   make test                  # both
 #   make clean
@@ -18,11 +18,11 @@
 # The historical 4.05 is the reference for the editor. It is built with TASM
 # in QEMU (./build.sh 4.05) and tested with make test-kvikdos-4.05.
 
-.PHONY: all build-tests clean test test-kvikdos-4.05 test-kvikdos-4.10 \
-        test-qemu-4.05 test-qemu-4.10 test-lfn
+.PHONY: all build-tests clean test test-kvikdos-4.05 test-kvikdos-4.99.10 \
+        test-qemu-4.05 test-qemu-4.99.10 test-lfn
 
-SRC  = versions/4.10
-OUT  = build/4.10
+SRC  = versions/4.99.10
+OUT  = build/4.99.10
 
 ifeq ($(shell uname -s),Darwin)
 JWASM ?= $(CURDIR)/third_party/jwasm/bin/jwasm-macos-arm64
@@ -62,7 +62,7 @@ TEST_GROUPS_EDITOR = test_editor test_deep_editors test_gaps_editors
 # alpha. Keep the source-build behavior oracle with the 4.05 suite.
 TEST_GROUPS_BEHAVIOR_4_05 = test_select_filter
 
-# Exact source-build UI contract. 4.10 has a different implementation and
+# Exact source-build UI contract. 4.99.10 has a different implementation and
 # is deliberately not covered by the 4.05-specific character/attribute oracle.
 TEST_GROUPS_CONTRACT_4_05 = test_screen_contract test_viewer_contract \
                             test_selection_contract test_copy_contract \
@@ -74,13 +74,13 @@ TEST_GROUPS_CONTRACT_4_05 = test_screen_contract test_viewer_contract \
 TEST_GROUPS_4_05    = $(TEST_GROUPS_BASE) $(TEST_GROUPS_EDITOR) \
                       $(TEST_GROUPS_BEHAVIOR_4_05) \
                       $(TEST_GROUPS_CONTRACT_4_05)
-TEST_GROUPS_4_10    = $(TEST_GROUPS_BASE) $(TEST_GROUPS_EDITOR)
+TEST_GROUPS_4_99_10    = $(TEST_GROUPS_BASE) $(TEST_GROUPS_EDITOR)
 
 TEST_BINS_4_05    = $(addprefix build/tests/, $(TEST_GROUPS_4_05))
-TEST_BINS_4_10 = $(addprefix build/tests/, $(TEST_GROUPS_4_10))
+TEST_BINS_4_99_10 = $(addprefix build/tests/, $(TEST_GROUPS_4_99_10))
 
 # All test binaries (union — same C files, build once)
-TEST_BINS_ALL = $(addprefix build/tests/, $(sort $(TEST_GROUPS_4_05) $(TEST_GROUPS_4_10)))
+TEST_BINS_ALL = $(addprefix build/tests/, $(sort $(TEST_GROUPS_4_05) $(TEST_GROUPS_4_99_10)))
 
 KVIKDOS_CPU_DEPS = $(KVIKDOS_DIR)/cpu8086.c $(KVIKDOS_DIR)/cpu8086.h \
                    $(KVIKDOS_DIR)/cpu8086_xt.h $(KVIKDOS_DIR)/mini_kvm.h \
@@ -123,9 +123,9 @@ build-tests: $(TEST_BINS_ALL)
 # Parallel test programs. They mostly wait, so more than there are processors.
 PARALLEL_JOBS ?= 16
 
-VERSION ?= 4.10
+VERSION ?= 4.99.10
 VC_ENV = VC_BINARY=$(CURDIR)/build/$(1)/VC.COM \
-         VC_OVL_PATH=$(if $(filter 4.10,$(1)),$(CURDIR)/build/$(1)/VC.OVL)
+         VC_OVL_PATH=$(if $(filter 4.99.10,$(1)),$(CURDIR)/build/$(1)/VC.OVL)
 
 # The tests look for tests/fixtures and write their coverage dumps in the
 # current directory, so they run in build/coverage with a link to tests.
@@ -142,24 +142,24 @@ endef
 test-kvikdos-4.05: $(TEST_BINS_4_05)
 	$(call run_kvikdos,4.05,$^)
 
-test-kvikdos-4.10: all $(TEST_BINS_4_10)
-	$(call run_kvikdos,4.10,$(TEST_BINS_4_10))
+test-kvikdos-4.99.10: all $(TEST_BINS_4_99_10)
+	$(call run_kvikdos,4.99.10,$(TEST_BINS_4_99_10))
 
-check-%: build/tests/% $(if $(filter 4.10,$(VERSION)),all)
+check-%: build/tests/% $(if $(filter 4.99.10,$(VERSION)),all)
 	@$(IN_COVERAGE) $(call VC_ENV,$(VERSION)) $(abspath $<)
 
 # QEMU e2e: boots real DOS with the built VC.COM.
 test-qemu-4.05:
 	bash tests/test_volkov_e2e.sh 4.05
 
-test-qemu-4.10:
-	bash tests/test_volkov_e2e.sh 4.10
+test-qemu-4.99.10:
+	bash tests/test_volkov_e2e.sh 4.99.10
 
 # MS-DOS 7.1 with long file names, in neo-dos. Skipped where that is missing.
 test-lfn: all
 	python3 tests/lfn/run.py
 
-test: test-kvikdos-4.10 test-lfn
+test: test-kvikdos-4.99.10 test-lfn
 
 clean:
 	rm -rf build

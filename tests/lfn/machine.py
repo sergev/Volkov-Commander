@@ -16,7 +16,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 NEO_TEST = Path(os.environ.get('NEO_TEST', ROOT.parent / 'neo-dos/build/neo-test'))
 DISK = Path(os.environ.get('NEODOS_DISK', Path.home() / '.msdos/c.vhd'))
-BUILD = ROOT / 'build/4.10'
+BUILD = ROOT / 'build/4.99.10'
 PROMPT = 'Now you are in MS-DOS 7.10 prompt'
 
 

@@ -187,7 +187,7 @@ TASMX /z/m9/kh10000 VCSETUP;
 TLINK /t/x VCSETUP;
 DEL *.OBJ'
 
-recipe_4_10='TASMX /z/m9/kh10000 /dOFFICIAL=1 vc.asm
+recipe_4_99_10='TASMX /z/m9/kh10000 /dOFFICIAL=1 vc.asm
 TLINK /t vc, VC.COM
 TASMX /z/m9/kh10000 /dOFFICIAL=1 vcovl.asm
 TLINK vcovl, VC.OVL
@@ -203,7 +203,7 @@ build_version() {
     local version="$1"
     local src="$ROOT/versions/$version"
     local out="$ROOT/build/$version"
-    [[ "$version" == 4.10 ]] && out="$out-tasm"    # build/4.10 is the JWasm build
+    [[ "$version" == 4.99.10 ]] && out="$out-tasm"    # build/4.99.10 is the JWasm build
     local stage="$out/stage"
 
     [[ -d "$src" ]] || { echo "no source tree at $src" >&2; return 1; }
@@ -211,7 +211,7 @@ build_version() {
     local recipe
     case "$version" in
         4.05)    recipe="$recipe_4_05" ;;
-        4.10) recipe="$recipe_4_10" ;;
+        4.99.10) recipe="$recipe_4_99_10" ;;
         *) echo "no build recipe for version '$version'" >&2; return 1 ;;
     esac
 
@@ -340,7 +340,7 @@ EOF
 
 versions=("$@")
 if [[ ${#versions[@]} -eq 0 ]]; then
-    versions=(4.05 4.10)
+    versions=(4.05 4.99.10)
 fi
 
 for v in "${versions[@]}"; do

@@ -4,7 +4,7 @@
 # (build/.cache/floppy-minimal.img).
 #
 # Usage: test_volkov_e2e.sh <version>
-#   version: 4.05 | 4.10
+#   version: 4.05 | 4.99.10
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -61,12 +61,12 @@ echo "VC.COM: $VC_BINARY"
 
 cp "$BASE_IMG" "$BOOT_IMG"
 mcopy -o -i "$BOOT_IMG" "$VC_BINARY" ::VC.COM
-# 4.10 also needs VC.OVL on the boot floppy.
-if [[ "$VERSION" == "4.10" ]]; then
+# 4.99.10 also needs VC.OVL on the boot floppy.
+if [[ "$VERSION" == "4.99.10" ]]; then
     if [[ -f "$REPO_ROOT/build/$VERSION/VC.OVL" ]]; then
         mcopy -o -i "$BOOT_IMG" "$REPO_ROOT/build/$VERSION/VC.OVL" ::VC.OVL
     else
-        echo "ERROR: build/$VERSION/VC.OVL missing — 4.10 needs it" >&2
+        echo "ERROR: build/$VERSION/VC.OVL missing — 4.99.10 needs it" >&2
         exit 1
     fi
 fi
@@ -98,7 +98,7 @@ fi
 
 echo "Waiting for Volkov Commander screen ..."
 # The function-key bar text and version-line banner differ across
-# 4.05 and 4.10; match on substrings present in both.
+# 4.05 and 4.99.10; match on substrings present in both.
 python3 "$REPO_ROOT/tests/screen_expect.py" \
     "$QMP_SOCK" "$SCREEN_LOG" \
     'Help' '' \

@@ -1,14 +1,14 @@
-# Volkov Commander 4.10
+# Volkov Commander 4.99.10
 
 Volkov Commander is a two-panel file manager for DOS, written in assembly
-language by Vsevolod Volkov. This repository develops a new version, 4.10,
+language by Vsevolod Volkov. This repository develops a new version, 4.99.10,
 that joins the best of his last two:
 
 | | Long file names | Internal editor |
 | --- | --- | --- |
 | 4.05, the last release | no | yes |
 | 4.99.09, the last alpha | yes | no |
-| **4.10** | **yes** | **yes** |
+| **4.99.10** | **yes** | **yes** |
 
 ## Status
 
@@ -33,7 +33,7 @@ on Apple Silicon and Linux on x86-64.
 ```sh
 git clone --recurse-submodules https://github.com/sergev/Volkov-Commander.git
 cd Volkov-Commander
-make            # build/4.10/VC.COM and build/4.10/VC.OVL
+make            # build/4.99.10/VC.COM and build/4.99.10/VC.OVL
 make test       # test suite, in an emulator
 ```
 
@@ -47,7 +47,7 @@ Borland's Turbo Assembler.
 
 ## Layout
 
-- `versions/4.10/`: the sources of the new version
+- `versions/4.99.10/`: the sources of the new version
 - `versions/4.05/`, `versions/4.99.09/`: the original sources, kept unchanged
 - `archives/`: the original ZIP files they come from, and `vc005.zip`, an early
   build without sources
@@ -61,7 +61,7 @@ The `master` branch holds only the original sources and is frozen.
 **Vsevolod Volkov** wrote Volkov Commander, including everything in
 `versions/4.05/`, `versions/4.99.09/` and `archives/`.
 
-4.10 starts from the work on 4.99.09 in
+4.99.10 starts from the work on 4.99.09 in
 [ddanila/vc](https://github.com/ddanila/vc) by Danila Sukharev, Vlad Gnatov
 and arkdevil: compile and bug fixes, JWasm support, comments, the build
 pipeline and the tests.
@@ -82,6 +82,6 @@ described the origin of Volkov Commander:
 
 ## License
 
-The original license is in [versions/4.10/LICENSE.TXT](versions/4.10/LICENSE.TXT).
+The original license is in [versions/4.99.10/LICENSE.TXT](versions/4.99.10/LICENSE.TXT).
 It allows redistribution and use, modified or not, under two conditions
 that amount to keeping the copyright notice.

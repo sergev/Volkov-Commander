@@ -4,19 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Volkov Commander, a two-panel DOS file manager in 16-bit x86 assembly. The goal of the `main` branch is version 4.10 in `versions/4.10/`: long file names (which 4.99.09 has and 4.05 lacks) plus a working internal editor (the reverse). It started from the `build` branch copy of 4.99.09; the editor is ported from 4.05.
+Volkov Commander, a two-panel DOS file manager in 16-bit x86 assembly. The goal of the `main` branch is version 4.99.10 in `versions/4.99.10/`: long file names (which 4.99.09 has and 4.05 lacks) plus a working internal editor (the reverse). It started from the `build` branch copy of 4.99.09; the editor is ported from 4.05.
 
 `versions/4.05/` and `versions/4.99.09/` are the unmodified originals, byte-identical to the ZIPs in `archives/`. **Never change them.** The `master` branch is frozen; `build` is upstream's (ddanila/vc) branch.
 
 ## Building and testing
 
 ```sh
-make                                   # native JWasm build into build/4.10/, prints free segment space
+make                                   # native JWasm build into build/4.99.10/, prints free segment space
 make test                              # kvikdos suite and long-name suite
 make check-test_viewer                 # one kvikdos group (tests/test_viewer.c)
 tests/lfn/run.py copy                  # long-name tests under MS-DOS 7.1, by name; needs ../neo-dos built
 ./build.sh 4.05                        # reference 4.05, TASM in QEMU; then VERSION=4.05 works with check-*
-./build.sh 4.10                        # cross-check: 4.10 must also assemble with TASM (build/4.10-tasm/)
+./build.sh 4.99.10                        # cross-check: 4.99.10 must also assemble with TASM (build/4.99.10-tasm/)
 ```
 
 All generated files belong in `build/`. See `TESTING.md` for behaviour differences the tests branch on.
@@ -25,7 +25,7 @@ All generated files belong in `build/`. See `TESTING.md` for behaviour differenc
 
 ## File encoding
 
-Sources are CRLF and contain CP866 bytes (box-drawing characters in strings and comments), so `file` reports them as `data`. View with `iconv -f cp866 -t utf-8 FILE`, search with `grep -a`, and never let a tool re-encode them or normalise line endings. `versions/4.10/` is UTF-8 with CRLF, with non-ASCII characters only in comments: write CP866 characters in code as hex bytes.
+Sources are CRLF and contain CP866 bytes (box-drawing characters in strings and comments), so `file` reports them as `data`. View with `iconv -f cp866 -t utf-8 FILE`, search with `grep -a`, and never let a tool re-encode them or normalise line endings. `versions/4.99.10/` is UTF-8 with CRLF, with non-ASCII characters only in comments: write CP866 characters in code as hex bytes.
 
 ## Architecture
 
@@ -45,8 +45,8 @@ Each program is one assembly unit: the `.ASM` file `INCLUDE`s all the `.INC` fil
 
 **Command dispatch.** The keyboard table `FncTab` (in `VCOVL.ASM`, or `VC.ASM` for 4.05) maps key codes to handlers named `Fnn_xx` for key functions and `Mnn_xx` for menu functions. It is the best starting point for locating a feature. Pull-down menus are tables in `VCMENU.INC`.
 
-**4.99.09 and 4.10 segments.** `.CODE` is the main code. `.CODE Subs` holds shared helpers, grouped with `_DATA` and `CONST` in `Dgroup`, so helper code, static data and the stack share one 64K limit, which is nearly full. `tools/check_segments.py` fails the build when it overflows.
+**4.99.09 and 4.99.10 segments.** `.CODE` is the main code. `.CODE Subs` holds shared helpers, grouped with `_DATA` and `CONST` in `Dgroup`, so helper code, static data and the stack share one 64K limit, which is nearly full. `tools/check_segments.py` fails the build when it overflows.
 
-**Editor.** `VCEDIT.INC` in 4.99.09 is disabled by `COMMENT |` blocks. In 4.10 it is a port of the 4.05 editor; its state and line buffers are the `Ed*` fields, `EditBuf` and `UndoBuf` of `MainDat`, the text lies in `WorkBuffer`. `BasAdr` returns `ES` = `ScreenBuf`, not `MainDat`: save `ES` around it.
+**Editor.** `VCEDIT.INC` in 4.99.09 is disabled by `COMMENT |` blocks. In 4.99.10 it is a port of the 4.05 editor; its state and line buffers are the `Ed*` fields, `EditBuf` and `UndoBuf` of `MainDat`, the text lies in `WorkBuffer`. `BasAdr` returns `ES` = `ScreenBuf`, not `MainDat`: save `ES` around it.
 
 **Help.** 4.99.09 has no help viewer: the call in `Input` (`VCKEYB.INC`) is commented out.

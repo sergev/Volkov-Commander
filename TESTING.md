@@ -3,7 +3,7 @@
 ## In an emulator
 
 ```sh
-make test-kvikdos-4.10                     # all groups, in parallel
+make test-kvikdos-4.99.10                     # all groups, in parallel
 make check-test_viewer                     # one group
 ```
 
@@ -43,12 +43,12 @@ The tests named `*_contract` and `test_select_filter` run only against 4.05.
 
 ## Under real DOS
 
-`make test-qemu-4.10` boots a small DOS in QEMU and checks a few screens.
+`make test-qemu-4.99.10` boots a small DOS in QEMU and checks a few screens.
 
 ## Second assembler
 
-`./build.sh 4.10` builds the sources with Turbo Assembler and Turbo Link,
-which run under DOS in QEMU; the result is in `build/4.10-tasm/`. The sources
+`./build.sh 4.99.10` builds the sources with Turbo Assembler and Turbo Link,
+which run under DOS in QEMU; the result is in `build/4.99.10-tasm/`. The sources
 must assemble with both. It needs `nasm`, `qemu` and `mtools`, or Docker.
 
 ## Differences from 4.05 the tests branch on
@@ -70,10 +70,10 @@ adding new tests:
   Enter-confirm if the dialog is detected.
 * **Help viewer hyperlinks are unstable.** F7 search, Tab+Enter on
   links, and ESC-after-link reliably tear VC down under the
-  overlay. The deep help-traversal subtests skip under 4.10.
+  overlay. The deep help-traversal subtests skip under 4.99.10.
 * **Ctrl+I (= Tab) is unbound.** 4.05 binds it to "insert selected
   filenames"; 4.99 treats it as a plain Tab and switches the active
-  panel. The corresponding subtest skips under 4.10.
+  panel. The corresponding subtest skips under 4.99.10.
 * **Single ESC closes help.** 4.05 needs two; under 4.99 the second
   ESC at the panels exits VC. Tests gate the second ESC.
 

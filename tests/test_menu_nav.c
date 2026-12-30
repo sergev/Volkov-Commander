@@ -196,7 +196,7 @@ static void test_menu_checkmarks(void) {
   if (lc >= 0) {
     /* Checkbox column is lc+1 (one inside left border).
        Scan for √ (0xFB) marks: one for the active view mode, one for
-       the active sort, and in 4.10 one for long names. */
+       the active sort, and in 4.99.10 one for long names. */
     int expected = test_is_vc_499() ? 3 : 2;
     int check_count = 0;
     int first_check_row = -1;

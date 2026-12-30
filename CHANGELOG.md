@@ -4,7 +4,7 @@ Functional changes shipped on top of the original VC releases.
 Pure refactors, renames, comments, and CI/tooling work are not listed here
 — see the git log for those.
 
-## 4.10, in development
+## 4.99.10, in development
 
 Starts from 4.99.09 with the fixes below.
 

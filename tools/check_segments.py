@@ -2,7 +2,7 @@
 """Print the segment sizes of VC.OVL from the JWasm listing and fail when a
 segment outgrows its 64K. JWasm itself does not check the data group.
 
-    tools/check_segments.py build/4.10/VCOVL.LST
+    tools/check_segments.py build/4.99.10/VCOVL.LST
 """
 import re
 import sys
