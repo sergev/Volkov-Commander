@@ -19,6 +19,9 @@ Starts from 4.99.09 with the fixes below.
   of a request for a diskette at the start
 - Find File finds nothing on drives whose driver returns paths without a
   trailing backslash: fixed
+- A new file could not be saved on a drive whose long names come from DOSLFN,
+  such as C: of MS-DOS 7.1: fixed in the editor, for `VC.INI` and for the
+  directory tree.
 
 ## 4.99.09, as continued in ddanila/vc
 
