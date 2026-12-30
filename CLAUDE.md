@@ -49,4 +49,6 @@ Each program is one assembly unit: the `.ASM` file `INCLUDE`s all the `.INC` fil
 
 **Editor.** `VCEDIT.INC` in 4.99.09 is disabled by `COMMENT |` blocks. In 4.99.10 it is a port of the 4.05 editor; its state and line buffers are the `Ed*` fields, `EditBuf` and `UndoBuf` of `MainDat`, the text lies in `WorkBuffer`. `BasAdr` returns `ES` = `ScreenBuf`, not `MainDat`: save `ES` around it.
 
-**Help.** 4.99.09 has no help viewer: the call in `Input` (`VCKEYB.INC`) is commented out.
+**Help.** 4.99.09 has no help viewer; `VCHELP.INC` is new. `tools/vchelp.py` makes `VC.HLP` from `VCHELP.TXT`. Topics are found by number, so their order must follow the `*_H` constants in `VCDATA.INC`.
+
+**Moving procedures between segments.** Some procedures have no `RET` and run on into the next one (`SetTreeCursor` into `FindTreeCursor`), which no assembler reports. Check both neighbours.

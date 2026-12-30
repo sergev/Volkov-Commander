@@ -12,17 +12,19 @@ that joins the best of his last two:
 
 ## Status
 
-**In development, not ready for use.**
+**An alpha version: complete, but tested only in emulators.** Keep copies of
+your files.
 
 - [x] The sources of 4.99.09 build natively on macOS and Linux and pass their tests
 - [x] Tests with long file names, under MS-DOS 7.1
 - [x] Internal editor, ported from 4.05
 - [x] Editing of the menu and extension files from the menu, with hints
-- [ ] Help: the viewer and its text
+- [x] Help: the viewer and its text
 - [ ] Release
 
-[CHANGELOG.md](CHANGELOG.md)
-lists what changed.
+Known gaps: state in EMS and the mouse in the editor are not tested, and there
+is no dialog for the screen saver. [CHANGELOG.md](CHANGELOG.md) lists what
+changed.
 
 ## Building
 
@@ -33,12 +35,12 @@ on Apple Silicon and Linux on x86-64.
 ```sh
 git clone --recurse-submodules https://github.com/sergev/Volkov-Commander.git
 cd Volkov-Commander
-make            # build/4.99.10/VC.COM and build/4.99.10/VC.OVL
+make            # VC.COM, VC.OVL and VC.HLP in build/4.99.10
 make test       # test suite, in an emulator
 ```
 
-Everything generated goes to `build/`. To run the program, copy `VC.COM` and
-`VC.OVL` to the same directory of a DOS disk. Long file names need a DOS that
+Everything generated goes to `build/`. To run the program, copy `VC.COM`,
+`VC.OVL` and `VC.HLP` to the same directory of a DOS disk. Long file names need a DOS that
 provides them: a DOS box of Windows 9x, MS-DOS 7.1 with the DOSLFN driver, or
 DOSBox-X. Elsewhere names are 8.3.
 

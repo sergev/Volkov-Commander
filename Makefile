@@ -1,6 +1,6 @@
 # Volkov Commander 4.99.10: build and tests.
 #
-#   make                       # build/4.99.10/VC.COM and VC.OVL, with JWasm
+#   make                       # VC.COM, VC.OVL and VC.HLP in build/4.99.10
 #   make test-kvikdos-4.99.10     # test suite in the kvikdos emulator
 #   make test-lfn              # long file names, under MS-DOS 7.1 in neo-dos
 #   make test                  # both
@@ -30,7 +30,14 @@ else
 JWASM ?= $(CURDIR)/third_party/jwasm/bin/jwasm-linux-x86_64
 endif
 
-all: $(OUT)/VC.COM $(OUT)/VC.OVL
+all: $(OUT)/VC.COM $(OUT)/VC.OVL $(OUT)/VC.HLP
+
+# HelpVer in VCDATA.INC, which VC compares with the header of the file
+HELPVER = $(shell sed -n "s/^HelpVer.*'\(.*\)'.*/\1/p" $(SRC)/VCDATA.INC)
+
+$(OUT)/VC.HLP: $(SRC)/VCHELP.TXT $(SRC)/VCDATA.INC tools/vchelp.py
+	@mkdir -p $(OUT)
+	python3 tools/vchelp.py make $(SRC)/VCHELP.TXT "$(HELPVER)" $@
 
 $(OUT)/VC.COM: $(SRC)/VC.ASM $(SRC)/VCDATA.INC
 	@mkdir -p $(OUT)

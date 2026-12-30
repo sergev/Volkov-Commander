@@ -221,6 +221,9 @@ static int setup_fixtures(const char *master_dir, char **out_dir) {
       system(cmd);
       return -1;
     }
+    /* The help file of the same version, made beside the overlay. */
+    snprintf(cmd, sizeof(cmd), "cp \"$(dirname '%s')\"/VC.HLP '%s'/VC.HLP 2>/dev/null", ovl, tmp);
+    (void)!system(cmd);
     /* Best-effort INI install. Missing INI is not fatal — VC will
      * boot to its banner and tests can still inspect the screen. */
     snprintf(cmd, sizeof(cmd),
