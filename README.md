@@ -17,7 +17,7 @@ that joins the best of his last two:
 - [x] The sources of 4.99.09 build natively on macOS and Linux and pass their tests
 - [x] Tests with long file names, under MS-DOS 7.1
 - [x] Internal editor, ported from 4.05
-- [ ] Editing of the menu and extension files from the menu, with hints
+- [x] Editing of the menu and extension files from the menu, with hints
 - [ ] Help: the viewer and its text
 - [ ] Release
 

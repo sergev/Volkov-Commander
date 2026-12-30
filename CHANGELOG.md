@@ -9,6 +9,8 @@ Pure refactors, renames, comments, and CI/tooling work are not listed here
 Starts from 4.99.09 with the fixes below.
 
 - Internal editor (F4), from 4.05, with long file names
+- The menu and extension files can be edited from the pull-down menu, with
+  hints about their format
 - Long file names are shown by default; Ctrl-N switches them
 - Find File finds nothing on drives whose driver returns paths without a
   trailing backslash: fixed

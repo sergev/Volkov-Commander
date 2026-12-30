@@ -31,11 +31,11 @@ class Case:
         self.base = Path(tempfile.mkdtemp(prefix='vc-%s-' % name, dir=scratch()))
         self.work = self.base / 'share/WORK'
         self.work.mkdir(parents=True)
-        vc = self.base / 'share/VC'
-        vc.mkdir()
+        self.vc = self.base / 'share/VC'
+        self.vc.mkdir()
         for program in ('VC.COM', 'VC.OVL', 'VC.HLP'):
             if (BUILD / program).exists():
-                shutil.copy(BUILD / program, vc)
+                shutil.copy(BUILD / program, self.vc)
         for folder in folders:
             (self.work / folder).mkdir(parents=True)
         for file, data in dict(files).items():
