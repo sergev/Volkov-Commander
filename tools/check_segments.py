@@ -16,14 +16,14 @@ with open(sys.argv[1], encoding='latin-1') as listing:
         m = re.match(r'(\w+)[ .]+16 Bit\s+([0-9A-F]+)\s+(?:Word|Para)', line)
         if m:
             sizes[m[1]] = int(m[2], 16)
-missing = [n for n in GROUP + ('VCOVL_TEXT',) if n not in sizes]
+missing = [n for n in GROUP + ('VCOVL_TEXT', 'Subs2') if n not in sizes]
 if missing:
     sys.exit('no segment %s in %s' % (', '.join(missing), sys.argv[1]))
 
 # Each part may start at the next paragraph.
 group = sum((sizes[n] + 15) & ~15 for n in GROUP)
 status = 0
-for name, size in (('code', sizes['VCOVL_TEXT']), ('data group', group)):
+for name, size in (('code', sizes['VCOVL_TEXT']), ('Subs2', sizes['Subs2']), ('data group', group)):
     print('%-10s %5d bytes, %5d free' % (name, size, LIMIT - size))
     if size > LIMIT:
         print('%s is over 64K' % name, file=sys.stderr)

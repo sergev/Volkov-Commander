@@ -70,5 +70,11 @@ def setup_file(case):
              ('expect', 'alongn~1 txt'))
 
 
+def tree(case):
+    """The tree in a panel, through the menu; then into a directory with it."""
+    case.run(('type', '{F9}{DOWN}'), ('expect', 'Tree'), ('type', 't'), ('wait', '1500'), ('screen', 'tree'),
+             ('expect', 'Folder with spaces'), ('type', '{DOWN}{ENTER}'), PAUSE, ('expect', 'H:\\WORK\\Folder with spaces>'))
+
+
 TESTS = [(test, FILES, ['Folder with spaces']) for test in (panel, toggle, view, copy, rename, delete, make_directory, enter_directory,
-                                                            find, find_text, run_command, setup_file)]
+                                                            find, find_text, run_command, setup_file, tree)]

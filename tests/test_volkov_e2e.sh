@@ -130,7 +130,7 @@ else
     fail "Function-key bar incomplete"
 fi
 
-if grep -qi "vc *com" "$SCREEN_LOG"; then
+if grep -qi "vc[ .]*com" "$SCREEN_LOG"; then
     ok "Directory panel shows injected VC.COM"
 else
     fail "Directory panel does not show VC.COM"
