@@ -56,7 +56,6 @@ TEST_GROUPS_BASE = \
     test_render_panel test_cmdline_edit \
     test_nav_edges test_recovery
 
-# Editor (F4) is not present in 4.10; these only run against 4.05.
 TEST_GROUPS_EDITOR = test_editor test_deep_editors test_gaps_editors
 
 # Selection/filter key routing and dialogs differ in the overlay-based 4.99
@@ -75,7 +74,7 @@ TEST_GROUPS_CONTRACT_4_05 = test_screen_contract test_viewer_contract \
 TEST_GROUPS_4_05    = $(TEST_GROUPS_BASE) $(TEST_GROUPS_EDITOR) \
                       $(TEST_GROUPS_BEHAVIOR_4_05) \
                       $(TEST_GROUPS_CONTRACT_4_05)
-TEST_GROUPS_4_10 = $(TEST_GROUPS_BASE)
+TEST_GROUPS_4_10    = $(TEST_GROUPS_BASE) $(TEST_GROUPS_EDITOR)
 
 TEST_BINS_4_05    = $(addprefix build/tests/, $(TEST_GROUPS_4_05))
 TEST_BINS_4_10 = $(addprefix build/tests/, $(TEST_GROUPS_4_10))

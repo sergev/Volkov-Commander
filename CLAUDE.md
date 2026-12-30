@@ -47,4 +47,6 @@ Each program is one assembly unit: the `.ASM` file `INCLUDE`s all the `.INC` fil
 
 **4.99.09 and 4.10 segments.** `.CODE` is the main code. `.CODE Subs` holds shared helpers, grouped with `_DATA` and `CONST` in `Dgroup`, so helper code, static data and the stack share one 64K limit, which is nearly full. `tools/check_segments.py` fails the build when it overflows.
 
-**Editor in 4.99.09.** Most of `VCEDIT.INC` is disabled inside `COMMENT |` blocks: this alpha has no working built-in editor. The 4.05 editor is complete.
+**Editor.** `VCEDIT.INC` in 4.99.09 is disabled by `COMMENT |` blocks. In 4.10 it is a port of the 4.05 editor; its state and line buffers are the `Ed*` fields, `EditBuf` and `UndoBuf` of `MainDat`, the text lies in `WorkBuffer`. `BasAdr` returns `ES` = `ScreenBuf`, not `MainDat`: save `ES` around it.
+
+**Help.** 4.99.09 has no help viewer: the call in `Input` (`VCKEYB.INC`) is commented out.

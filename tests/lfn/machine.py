@@ -41,24 +41,28 @@ class Case:
         for file, data in dict(files).items():
             (self.work / file).write_bytes(data)
         self.output = ''
+        self.floppy = None
 
-    def run(self, *steps, start=True, finish=True, directory='h:\\work', seconds=20):
+    def run(self, *steps, start=True, finish=True, directory='h:\\work', before='', switches='', seconds=20):
         """Steps are (kind, text): type, expect, screen, wait. With start, VC is
         started and its panels are on the screen; with finish, it must quit to
-        a prompt that works, which shows that memory is in order."""
+        a prompt that works, which shows that memory is in order. `before` is
+        typed before VC is started with `switches`."""
         disk = self.base / 'c.vhd'
         # A clone costs nothing on APFS.
         if subprocess.run(['cp', '-c', DISK, disk], capture_output=True).returncode:
             shutil.copy(DISK, disk)
         script = [('expect', PROMPT)]
         if start:
-            script += [('type', 'cls{ENTER}%s{ENTER}cd %s{ENTER}h:\\vc\\vc{ENTER}' % (directory[:2], directory[2:])),
+            script += [('type', 'cls{ENTER}%s%s{ENTER}cd %s{ENTER}h:\\vc\\vc%s{ENTER}' % (before, directory[:2], directory[2:], switches)),
                        ('expect', '10Quit')]
         script += steps
         if finish:
             script += [('type', '{F10}'), ('wait', '700'), ('type', '{ENTER}'), ('wait', '700'),
                        ('type', 'cls{ENTER}mem /c > h:\\mem.txt{ENTER}echo all is{SPACE}well{ENTER}'), ('expect', 'all is well')]
         command = [str(NEO_TEST), '--boot', 'C', '--seconds', str(seconds), '--disk', str(disk), '--share', str(self.base / 'share')]
+        if self.floppy:
+            command += ['--floppy', str(self.floppy)]
         for kind, text in script:
             command += ['--' + kind, str(text)]
         result = subprocess.run(command, capture_output=True, text=True, errors='replace', timeout=170)
@@ -66,6 +70,15 @@ class Case:
         if result.returncode:
             raise AssertionError('the script failed')
         return result.stdout
+
+    def make_floppy(self):
+        """An empty disk of 360K as A:."""
+        self.floppy = self.base / 'a.img'
+        subprocess.run(['mformat', '-C', '-f', '360', '-i', self.floppy, '::'], check=True)
+
+    def floppy_files(self):
+        result = subprocess.run(['mdir', '-b', '-i', self.floppy, '::'], capture_output=True, text=True)
+        return result.stdout.split()
 
     def names(self, folder='.'):
         return sorted(path.name for path in (self.work / folder).iterdir())

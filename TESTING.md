@@ -39,7 +39,7 @@ make test-kvikdos-4.05
 make check-test_editor VERSION=4.05
 ```
 
-The editor tests run only against 4.05 until the editor is in 4.10.
+The tests named `*_contract` and `test_select_filter` run only against 4.05.
 
 ## Under real DOS
 
