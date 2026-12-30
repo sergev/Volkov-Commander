@@ -12,6 +12,7 @@ Volkov Commander, a two-panel DOS file manager in 16-bit x86 assembly. The goal 
 
 ```sh
 make                                   # native JWasm build into build/4.99.10/, prints free segment space
+make package                           # release ZIP build/vc49910.zip, from build/4.99.10/ and package/
 make test                              # kvikdos suite and long-name suite
 make check-test_viewer                 # one kvikdos group (tests/test_viewer.c)
 tests/lfn/run.py copy                  # long-name tests under MS-DOS 7.1, by name; needs ../neo-dos built

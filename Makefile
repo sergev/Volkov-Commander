@@ -4,6 +4,7 @@
 #   make test-kvikdos-4.99.10     # test suite in the kvikdos emulator
 #   make test-lfn              # long file names, under MS-DOS 7.1 in neo-dos
 #   make test                  # both
+#   make package               # the ZIP file of a release, build/vc49910.zip
 #   make clean
 #
 # The kvikdos suite is a set of C programs that link against the kvikdos
@@ -18,7 +19,7 @@
 # The historical 4.05 is the reference for the editor. It is built with TASM
 # in QEMU (./build.sh 4.05) and tested with make test-kvikdos-4.05.
 
-.PHONY: all build-tests clean test test-kvikdos-4.05 test-kvikdos-4.99.10 \
+.PHONY: all package build-tests clean test test-kvikdos-4.05 test-kvikdos-4.99.10 \
         test-qemu-4.05 test-qemu-4.99.10 test-lfn
 
 SRC  = versions/4.99.10
@@ -48,6 +49,13 @@ $(OUT)/VC.OVL: $(SRC)/VCOVL.ASM $(wildcard $(SRC)/*.INC) tools/check_segments.py
 	cd $(SRC) && $(JWASM) -q -Zne -DOFFICIAL -DTASMIDENT -Fl$(CURDIR)/$(OUT)/VCOVL.LST \
 	    -Fo$(CURDIR)/$@ -mz VCOVL.ASM
 	@python3 tools/check_segments.py $(OUT)/VCOVL.LST || { rm -f $@; exit 1; }
+
+PACKAGE = build/vc49910.zip
+
+package: $(PACKAGE)
+
+$(PACKAGE): $(OUT)/VC.COM $(OUT)/VC.OVL $(OUT)/VC.HLP $(SRC)/VCDATA.INC $(wildcard package/*) $(SRC)/LICENSE.TXT tools/package.py
+	python3 tools/package.py $(OUT) $@
 
 KVIKDOS_DIR = third_party/kvikdos
 
@@ -159,11 +167,11 @@ check-%: build/tests/% $(if $(filter 4.99.10,$(VERSION)),all)
 test-qemu-4.05:
 	bash tests/test_volkov_e2e.sh 4.05
 
-test-qemu-4.99.10:
+test-qemu-4.99.10: package
 	bash tests/test_volkov_e2e.sh 4.99.10
 
 # MS-DOS 7.1 with long file names, in neo-dos. Skipped where that is missing.
-test-lfn: all
+test-lfn: package
 	python3 tests/lfn/run.py
 
 test: test-kvikdos-4.99.10 test-lfn

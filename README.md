@@ -12,15 +12,19 @@ that joins the best of his last two:
 
 ## Status
 
-**An alpha version: complete, but tested only in emulators.** Keep copies of
-your files.
+**Released:
+[vc49910.zip](https://github.com/sergev/Volkov-Commander/releases/download/v4.99.10/vc49910.zip)**,
+see [Releases](https://github.com/sergev/Volkov-Commander/releases). Unpack it
+into a directory of a DOS disk and start `VC`; `VCINFO.TXT` has the details.
+
+It has been tested only in emulators. Keep copies of your files.
 
 - [x] The sources of 4.99.09 build natively on macOS and Linux and pass their tests
 - [x] Tests with long file names, under MS-DOS 7.1
 - [x] Internal editor, ported from 4.05
 - [x] Editing of the menu and extension files from the menu, with hints
 - [x] Help: the viewer and its text
-- [ ] Release
+- [x] Release
 
 Known gaps: state in EMS and the mouse in the editor are not tested, and there
 is no dialog for the screen saver. [CHANGELOG.md](CHANGELOG.md) lists what
@@ -37,10 +41,10 @@ git clone --recurse-submodules https://github.com/sergev/Volkov-Commander.git
 cd Volkov-Commander
 make            # VC.COM, VC.OVL and VC.HLP in build/4.99.10
 make test       # test suite, in an emulator
+make package    # the ZIP file of a release, build/vc49910.zip
 ```
 
-Everything generated goes to `build/`. To run the program, copy `VC.COM`,
-`VC.OVL` and `VC.HLP` to the same directory of a DOS disk. Long file names need a DOS that
+Everything generated goes to `build/`. Long file names need a DOS that
 provides them: a DOS box of Windows 9x, MS-DOS 7.1 with the DOSLFN driver, or
 DOSBox-X. Elsewhere names are 8.3.
 
@@ -50,6 +54,7 @@ Borland's Turbo Assembler.
 ## Layout
 
 - `versions/4.99.10/`: the sources of the new version
+- `package/`: the other files of a release: settings, menus, texts
 - `versions/4.05/`, `versions/4.99.09/`: the original sources, kept unchanged
 - `archives/`: the original ZIP files they come from, and `vc005.zip`, an early
   build without sources

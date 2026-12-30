@@ -91,11 +91,6 @@ Swap_F		DB	'VCSWAP.000',0
 Mask_S		DB	'\*.*',0,0
 Title_S		DB	'The ',PrgName,', Version ',VcVersion,13,10
 		DB	'Copyright (C) 1991-2000 Vsevolod V. Volkov'
-		IFDEF	OFFICIAL
-		DB	13,10
-		DB	13,10, 'THIS IS ONLY A TEST VERSION'
-		DB	13,10, 'AUTHOR DOES NOT WARRANTY ANYTHING'
-		ENDIF
 		DB	13,10, '$'
 Version_S	DB	13,10, 'This program requires DOS 3.20 or later.'
 		DB	13,10, 0
@@ -2237,6 +2232,10 @@ Init58:		LODSB
 		POP	CX
 		MOV	DI,OFFSET TmpData.WCB2sav
 		REP	MOVSB
+		MOV	DI,OFFSET TmpData.WCB1sav.WinShortPath
+		CALL	ChkSavedPath
+		MOV	DI,OFFSET TmpData.WCB2sav.WinShortPath
+		CALL	ChkSavedPath
 		JMP	Init65
 
 ;------------------------ Default init -------------------------
@@ -3552,6 +3551,30 @@ ReadFile	PROC	NEAR
 		POPF
   @@Exit:	RET
 ReadFile	ENDP
+
+;---------------------------------------------------------------
+;	Check path from the setup file. When its drive does not exist,
+;	take the root of the current drive
+;		DS:DI - path
+;	Destroys TmpExt, which must be free
+;---------------------------------------------------------------
+ChkSavedPath	PROC	NEAR	USES	AX DX SI DI
+		MOV	DL,DS:[DI]
+		SUB	DL,'A'-1
+		MOV	SI,OFFSET TmpExt
+		MOV	AH,47h
+		INT	21h
+		JNC	@@Exit
+		MOV	AH,19h
+		INT	21h
+		ADD	AL,'A'
+		STOSB
+		MOV	AX,'\:'
+		STOSW
+		MOV	AL,0
+		STOSB
+  @@Exit:	RET
+ChkSavedPath	ENDP
 
 ;---------------------------------------------------------------
 ;	Read extension file

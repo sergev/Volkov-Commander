@@ -4,7 +4,7 @@ Functional changes shipped on top of the original VC releases.
 Pure refactors, renames, comments, and CI/tooling work are not listed here
 — see the git log for those.
 
-## 4.99.10, in development
+## 4.99.10, December 29, 2026
 
 Starts from 4.99.09 with the fixes below.
 
@@ -13,6 +13,10 @@ Starts from 4.99.09 with the fixes below.
   hints about their format
 - Help (F1), with the text of 4.05 brought up to date
 - Long file names are shown by default; Ctrl-N switches them
+- The notice about a test version at the start is gone
+- Released as a ZIP file with settings, menus, extension files and texts
+- A drive in `VC.INI` that does not exist is replaced by the current one, instead
+  of a request for a diskette at the start
 - Find File finds nothing on drives whose driver returns paths without a
   trailing backslash: fixed
 

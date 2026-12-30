@@ -29,6 +29,8 @@ compares the files on the host byte for byte. They need `neo-test` (made by
 an installed disk (`~/.msdos/c.vhd` or `NEODOS_DISK`), which is copied, never
 written. Without them the tests are skipped.
 
+The tests of `test_package.py` use the ZIP file that `make package` makes.
+
 `make test` runs both suites.
 
 ## The version 4.05 as reference

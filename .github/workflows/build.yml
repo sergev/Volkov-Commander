@@ -18,10 +18,10 @@ jobs:
         with:
           submodules: recursive
       - name: Build
-        run: make
+        run: make package
       - name: Test
         run: make test
       - uses: actions/upload-artifact@v7
         with:
           name: vc-4.99.10
-          path: build/4.99.10/VC.*
+          path: build/vc49910.zip
