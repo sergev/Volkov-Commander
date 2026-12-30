@@ -1,0 +1,11 @@
+# Everything the build and the tests generate
+/build/
+
+# Local files of editors, systems and tools
+.DS_Store
+.vscode/
+.idea/
+.claude/settings.local.json
+__pycache__/
+*.swp
+*~

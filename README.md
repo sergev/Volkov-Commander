@@ -1,19 +1,69 @@
-# Volkov Commander historical sources
+# Volkov Commander 4.10
 
-This repository preserves a small set of historical Volkov Commander artifacts.
+Volkov Commander is a two-panel file manager for DOS, written in assembly
+language by Vsevolod Volkov. This repository develops a new version, 4.10,
+that joins the best of his last two:
 
-> **Note:** The `master` branch is frozen for historical reference and will
-> not be updated. Active work — including the build pipeline, fixes, and any
-> pull requests — happens on the [`build`](../../tree/build) branch.
+| | Long file names | Internal editor |
+| --- | --- | --- |
+| 4.05, the last release | no | yes |
+| 4.99.09, the last alpha | yes | no |
+| **4.10** | **yes** | **yes** |
 
-## Authorship and disclaimer
+## Status
 
-All source code and other work present on the `master` branch was created
-solely by **Vsevolod Volkov**, the original author of Volkov Commander. The
-owner of this repository is not an author or contributor to that work and
-has only published the existing sources on GitHub to preserve them as
-historical artifacts. No claim of authorship is made over any material on
-the `master` branch.
+**In development, not ready for use.**
+
+- [x] The sources of 4.99.09 build natively on macOS and Linux and pass their tests
+- [x] Tests with long file names, under MS-DOS 7.1
+- [ ] Internal editor, ported from 4.05
+- [ ] Help file
+- [ ] Release
+
+Until the editor is ported, F4 reports an error. [CHANGELOG.md](CHANGELOG.md)
+lists what changed.
+
+## Building
+
+You need `make`, Python 3 and a C compiler for the tests. The assembler,
+[JWasm](https://github.com/Baron-von-Riedesel/JWasm), is included for macOS
+on Apple Silicon and Linux on x86-64.
+
+```sh
+git clone --recurse-submodules https://github.com/sergev/Volkov-Commander.git
+cd Volkov-Commander
+make            # build/4.10/VC.COM and build/4.10/VC.OVL
+make test       # test suite, in an emulator
+```
+
+Everything generated goes to `build/`. To run the program, copy `VC.COM` and
+`VC.OVL` to the same directory of a DOS disk. Long file names need a DOS that
+provides them: a DOS box of Windows 9x, MS-DOS 7.1 with the DOSLFN driver, or
+DOSBox-X. Elsewhere names are 8.3.
+
+[TESTING.md](TESTING.md) describes the tests and the second build with
+Borland's Turbo Assembler.
+
+## Layout
+
+- `versions/4.10/`: the sources of the new version
+- `versions/4.05/`, `versions/4.99.09/`: the original sources, kept unchanged
+- `archives/`: the original ZIP files they come from, and `vc005.zip`, an early
+  build without sources
+- `tests/`, `tools/`, `third_party/`: tests, build scripts, assemblers and the
+  emulator
+
+The `master` branch holds only the original sources and is frozen.
+
+## Authors
+
+**Vsevolod Volkov** wrote Volkov Commander, including everything in
+`versions/4.05/`, `versions/4.99.09/` and `archives/`.
+
+4.10 starts from the work on 4.99.09 in
+[ddanila/vc](https://github.com/ddanila/vc) by Danila Sukharev, Vlad Gnatov
+and arkdevil: compile and bug fixes, JWasm support, comments, the build
+pipeline and the tests.
 
 ## Historical context
 
@@ -29,20 +79,8 @@ described the origin of Volkov Commander:
 > program, and it began to spread around the world. Back then, it didn't have
 > its own name. Users came up with the name Volkov Commander.
 
-## Layout
-
-- `archives/` contains the original ZIP files, retained as provenance.
-- `archives/vc005.zip` is an early binary-only/reference build.
-- `versions/4.05/` contains the extracted source tree from `vc405.zip`.
-- `versions/4.99.09/` contains the extracted source tree from `vc49909.zip`.
-
-Git records the snapshot commit and tag dates from the newest timestamp inside
-each source archive. Per-file modification times are preserved in the original
-ZIP archives, but not in Git checkouts.
-
 ## License
 
-The source snapshots include the original license text in `LICENSE.TXT`:
-
-- `versions/4.05/LICENSE.TXT`
-- `versions/4.99.09/LICENSE.TXT`
+The original license is in [versions/4.10/LICENSE.TXT](versions/4.10/LICENSE.TXT).
+It allows redistribution and use, modified or not, under two conditions
+that amount to keeping the copyright notice.

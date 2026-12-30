@@ -4,44 +4,28 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Historical sources of Volkov Commander, a two-panel DOS file manager written in 16-bit x86 assembly (TASM syntax) by Vsevolod Volkov. There are two independent source trees, `versions/4.05/` (final freeware release) and `versions/4.99.09/` (alpha, substantially restructured). They share no files.
+Volkov Commander, a two-panel DOS file manager in 16-bit x86 assembly. The goal of the `main` branch is version 4.10 in `versions/4.10/`: long file names (which 4.99.09 has and 4.05 lacks) plus a working internal editor (the reverse). It started from the `build` branch copy of 4.99.09; the editor is ported from 4.05.
 
-## Branches
-
-- **`master` is frozen.** `versions/*` is byte-identical to the contents of the ZIPs in `archives/`, and everything there is solely Volkov's work. Do not modify, reformat or "fix" the sources here.
-- **`build` is where active work happens**: build pipeline, tests, source fixes, pull requests. Its 4.99.09 sources have diverged heavily from `master`, so check which branch you are reading.
-
-To check that a tree still matches its archive, unzip `archives/vc405.zip` or `archives/vc49909.zip` into a temporary directory and `diff -r` it against the version directory.
+`versions/4.05/` and `versions/4.99.09/` are the unmodified originals, byte-identical to the ZIPs in `archives/`. **Never change them.** The `master` branch is frozen; `build` is upstream's (ddanila/vc) branch.
 
 ## Building and testing
 
-`master` has only the original DOS batch files, run from inside a version directory under DOS with TASM (`TASMX`) and a linker on the PATH. The argument is a module name without extension:
-
-- 4.05: `MAKE vc`, `MAKE vcsetup` (uses `TLINK`, produces `.COM`)
-- 4.99.09: `MAKE vc` (`LINK` + `EXE2BIN`, produces `VC.COM`), `MAKE vcovl` (produces `VC.OVL`; the name must be lowercase, the batch file compares it literally)
-
-The unmodified 4.99.09 sources need compile fixes to build with the `build` branch's toolchain; those fixes are on that branch.
-
-On the `build` branch (needs `git submodule update --init --recursive`):
-
 ```sh
-./build.sh                 # both versions; TASM under MS-DOS in QEMU, native tools or Docker
-./build.sh 4.99.09         # one version; output in build/<version>/
-make test                  # everything
-make test-kvikdos-4.05     # emulator-based suite for one version (also -4.99.09)
-make test-qemu-4.05        # smoke test under real DOS (also -4.99.09)
-
-# a single test group
-make tests/test_viewer
-VC_BINARY=build/4.05/VC.COM ./tests/test_viewer
-VC_BINARY=build/4.99.09/VC.COM VC_OVL_PATH=build/4.99.09/VC.OVL ./tests/test_viewer
+make                                   # native JWasm build into build/4.10/, prints free segment space
+make test                              # kvikdos suite and long-name suite
+make check-test_viewer                 # one kvikdos group (tests/test_viewer.c)
+tests/lfn/run.py copy                  # long-name tests under MS-DOS 7.1, by name; needs ../neo-dos built
+./build.sh 4.05                        # reference 4.05, TASM in QEMU; then VERSION=4.05 works with check-*
+./build.sh 4.10                        # cross-check: 4.10 must also assemble with TASM (build/4.10-tasm/)
 ```
 
-`TESTING.md` on that branch lists the behaviour differences between the versions that the tests branch on.
+All generated files belong in `build/`. See `TESTING.md` for behaviour differences the tests branch on.
+
+`VC.COM` and `VC.OVL` go together: `VcID` in `VCDATA.INC` must match, so rebuild both.
 
 ## File encoding
 
-Sources are CRLF and contain CP866 bytes (box-drawing characters in strings and comments), so `file` reports them as `data`. View with `iconv -f cp866 -t utf-8 FILE`, search with `grep -a`, and never let a tool re-encode them or normalise line endings. (The `build` branch rewrote the 4.99.09 string data to be encoding-safe.)
+Sources are CRLF and contain CP866 bytes (box-drawing characters in strings and comments), so `file` reports them as `data`. View with `iconv -f cp866 -t utf-8 FILE`, search with `grep -a`, and never let a tool re-encode them or normalise line endings. `versions/4.10/` is UTF-8 with CRLF, with non-ASCII characters only in comments: write CP866 characters in code as hex bytes.
 
 ## Architecture
 
@@ -61,6 +45,6 @@ Each program is one assembly unit: the `.ASM` file `INCLUDE`s all the `.INC` fil
 
 **Command dispatch.** The keyboard table `FncTab` (in `VCOVL.ASM`, or `VC.ASM` for 4.05) maps key codes to handlers named `Fnn_xx` for key functions and `Mnn_xx` for menu functions. It is the best starting point for locating a feature. Pull-down menus are tables in `VCMENU.INC`.
 
-**4.99.09 segments.** `.CODE` is the main code. `.CODE Subs` holds shared helpers, grouped with `_DATA` and `CONST` in `Dgroup`, so helper code and static data share one 64K limit.
+**4.99.09 and 4.10 segments.** `.CODE` is the main code. `.CODE Subs` holds shared helpers, grouped with `_DATA` and `CONST` in `Dgroup`, so helper code, static data and the stack share one 64K limit, which is nearly full. `tools/check_segments.py` fails the build when it overflows.
 
 **Editor in 4.99.09.** Most of `VCEDIT.INC` is disabled inside `COMMENT |` blocks: this alpha has no working built-in editor. The 4.05 editor is complete.
